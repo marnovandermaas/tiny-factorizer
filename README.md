@@ -9,6 +9,10 @@ It has been integrated into the [TinyTapeout 4 repository](https://github.com/Ti
 Please have a look at the [documentation](https://github.com/marnovandermaas/tiny-factorizer/actions/workflows/docs.yaml) to see the details of what the design does.
 
 ## Testing this design
+Prerequisites:
+- python3
+- [cocotb](https://docs.cocotb.org/en/stable/quickstart.html)
+
 To run the tests please run the following commands:
 ```
 make -C src
