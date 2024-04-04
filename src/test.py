@@ -45,9 +45,9 @@ async def test_7seg_cycling(dut):
 
     for j in range(0xFF):
         # Check bottom bits of counter
-        if (dut.uio_out != j):
-            dut._log.info("  assertion about to fail for bottom bits of counter output 0x{:X} vs expected 0x{:X}".format(int(dut.uio_out), j))
-        assert dut.uio_out == j
+        if (dut.uio_out.value != j):
+            dut._log.info("  assertion about to fail for bottom bits of counter output 0x{:X} vs expected 0x{:X}".format(int(dut.uio_out.value), j))
+        assert dut.uio_out.value == j
         await ClockCycles(dut.clk, 1)
 
     # Check that display is reset to zero
@@ -55,7 +55,7 @@ async def test_7seg_cycling(dut):
     assert int(dut.segments.value) == segments[0]
 
     # Check that input is zero
-    assert dut.is_prime == 0
+    assert dut.is_prime.value == 0
 
     # If in gate level simulator do not wait for one second, this will take a long time
     if gate_level_sim:
@@ -72,17 +72,17 @@ async def test_7seg_cycling(dut):
             dut._log.info("  check segment 0x{:X}".format(i))
 
             # All bidirectionals are set to output
-            assert dut.output_enable == 0xFF
+            assert dut.output_enable.value == 0xFF
 
             for j in range(0xFF):
                 # Check bottom bits of counter
-                if (dut.uio_out != j):
-                    dut._log.info("  assertion about to fail for bottom bits of counter output 0x{:X} vs expected 0x{:X}".format(int(dut.uio_out), j))
-                assert dut.uio_out == j
+                if (dut.uio_out.value != j):
+                    dut._log.info("  assertion about to fail for bottom bits of counter output 0x{:X} vs expected 0x{:X}".format(int(dut.uio_out.value), j))
+                assert dut.uio_out.value == j
                 await ClockCycles(dut.clk, 1)
 
             assert int(dut.segments.value) == segments[i]
-            assert dut.is_prime == 0
+            assert dut.is_prime.value == 0
 
             # Wait for 1 second
             await ClockCycles(dut.clk, cycles_per_second - 0xFF)
@@ -127,10 +127,10 @@ async def test_factor(dut):
         await ClockCycles(dut.clk, 10)
 
         # Check that input is correctly identified as prime
-        assert dut.is_prime == (1 if i in list_of_all_primes else 0)
+        assert dut.is_prime.value == (1 if i in list_of_all_primes else 0)
 
         # Check expected factors
-        assert dut.uio_out == expected_factors
+        assert dut.uio_out.value == expected_factors
 
         # Wait for one second minus the previous offset
         await ClockCycles(dut.clk, cycles_per_second - 10)
